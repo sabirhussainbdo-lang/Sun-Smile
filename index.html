@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Sun Smiles Dental Clinic | Puerto Rico</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=DM+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+
+:root{
+  --sky: #e8f4ff;
+  --sun: #f5c842;
+  --sun-deep: #e8a21a;
+  --ocean: #0a6fa8;
+  --ocean-deep: #064d78;
+  --teal: #0cb8b6;
+  --white: #ffffff;
+  --off: #f7fbff;
+  --text: #0d1f2d;
+  --muted: #5a7a90;
+  --light-border: rgba(10,111,168,0.12);
+}
+
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--white);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+}
+
+/* ── CURSOR ── */
+.cursor{position:fixed;top:0;left:0;z-index:9999;pointer-events:none;}
+.c-dot{
+  width:10px;height:10px;background:var(--sun);border-radius:50%;
+  position:absolute;transform:translate(-50%,-50%);
+  transition:transform .08s;
+}
+.c-ring{
+  width:40px;height:40px;
+  border:1.5px solid rgba(10,111,168,0.4);
+  border-radius:50%;
+  position:absolute;transform:translate(-50%,-50%);
+  transition:transform .22s ease,width .22s,height .22s,border-color .22s;
+}
+.cursor.hovered .c-ring{width:60px;height:60px;border-color:var(--sun);}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;width:100%;z-index:1000;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem clamp(1.2rem,5vw,5rem);
+  transition:background .4s,box-shadow .4s,padding .3s;
+}
+nav.scrolled{
+  background:rgba(255,255,255,0.97);
+  box-shadow:0 2px 30px rgba(10,111,168,0.1);
+  padding:.9rem clamp(1.2rem,5vw,5rem);
+  backdrop-filter:blur(8px);
+}
+.nav-logo{
+  display:flex;align-items:center;gap:.7rem;
+  text-decoration:none;
+}
+.logo-sun{
+  width:42px;height:42px;
+  background:linear-gradient(135deg,var(--sun) 0%,var(--sun-deep) 100%);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.3rem;
+  box-shadow:0 4px 20px rgba(245,200,66,0.4);
+  flex-shrink:0;
+  animation:spinSun 20s linear infinite;
+}
+@keyframes spinSun{
+  from{box-shadow:0 4px 20px rgba(245,200,66,0.4);}
+  50%{box-shadow:0 4px 35px rgba(245,200,66,0.7);}
+  to{box-shadow:0 4px 20px rgba(245,200,66,0.4);}
+}
+.logo-text{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1rem,2.2vw,1.25rem);
+  font-weight:500;
+  color:var(--ocean-deep);
+  line-height:1.1;
+}
+.logo-text span{
+  display:block;
+  font-size:.65em;font-weight:400;
+  color:var(--muted);letter-spacing:.08em;
+  font-family:'DM Sans',sans-serif;
+}
+
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  font-size:.8rem;letter-spacing:.06em;
+  color:var(--text);text-decoration:none;font-weight:400;
+  position:relative;transition:color .25s;
+}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-3px;left:0;
+  width:0;height:2px;background:var(--sun);
+  border-radius:2px;transition:width .3s;
+}
+.nav-links a:hover{color:var(--ocean);}
+.nav-links a:hover::after{width:100%;}
+
+.nav-book{
+  background:linear-gradient(135deg,var(--sun) 0%,var(--sun-deep) 100%);
+  color:var(--text);
+  font-size:.78rem;font-weight:500;letter-spacing:.04em;
+  padding:.65rem 1.5rem;border-radius:100px;
+  text-decoration:none;border:none;cursor:none;
+  box-shadow:0 4px 20px rgba(245,200,66,0.35);
+  transition:transform .2s,box-shadow .2s;
+  display:inline-block;white-space:nowrap;
+}
+.nav-book:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(245,200,66,0.5);}
+
+.hamburger{
+  display:none;flex-direction:column;gap:5px;
+  background:none;border:none;cursor:none;padding:4px;
+}
+.hamburger span{width:22px;height:2px;background:var(--ocean-deep);border-radius:2px;transition:all .3s;display:block;}
+
+/* ── MOBILE OVERLAY ── */
+.mobile-nav{
+  position:fixed;inset:0;z-index:990;
+  background:rgba(255,255,255,0.98);backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+  transform:translateY(-100%);transition:transform .45s cubic-bezier(0.22,1,0.36,1);
+}
+.mobile-nav.open{transform:translateY(0);}
+.mobile-nav a{
+  font-family:'Playfair Display',serif;
+  font-size:2.2rem;font-weight:400;
+  color:var(--ocean-deep);text-decoration:none;
+  transition:color .25s;
+}
+.mobile-nav a:hover{color:var(--sun-deep);}
+.mobile-nav .nav-book{font-size:1rem;margin-top:1rem;}
+
+/* ── HERO ── */
+#hero{
+  min-height:100svh;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+  background:linear-gradient(165deg, #e8f7ff 0%, #d0eeff 40%, #f0fbff 100%);
+}
+
+/* animated wave blobs */
+.wave-blob{
+  position:absolute;border-radius:50%;
+  filter:blur(70px);pointer-events:none;opacity:.5;
+  animation:blobDrift ease-in-out infinite;
+}
+.wb1{width:600px;height:600px;background:rgba(10,111,168,0.12);top:-100px;right:-150px;animation-duration:15s;}
+.wb2{width:400px;height:400px;background:rgba(245,200,66,0.15);bottom:-50px;left:-100px;animation-duration:20s;animation-delay:-7s;}
+.wb3{width:300px;height:300px;background:rgba(12,184,182,0.12);top:40%;left:10%;animation-duration:12s;animation-delay:-3s;}
+@keyframes blobDrift{
+  0%,100%{transform:translate(0,0) scale(1);}
+  33%{transform:translate(30px,-20px) scale(1.05);}
+  66%{transform:translate(-20px,25px) scale(.97);}
+}
+
+/* 3D tooth / circle graphic */
+.hero-graphic{
+  position:absolute;right:5vw;top:50%;transform:translateY(-50%);
+  width:min(520px,48vw);
+  pointer-events:none;
+}
+.orbit-system{
+  position:relative;width:100%;padding-bottom:100%;
+}
+.orbit-center{
+  position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:42%;height:42%;
+  background:linear-gradient(135deg,#fff 0%,#e0f3ff 100%);
+  border-radius:50%;
+  box-shadow:0 20px 80px rgba(10,111,168,0.2), 0 0 0 1px rgba(10,111,168,0.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:min(4rem,7vw);
+  animation:centerPulse 4s ease-in-out infinite;
+  z-index:2;
+}
+@keyframes centerPulse{
+  0%,100%{box-shadow:0 20px 80px rgba(10,111,168,0.2),0 0 0 1px rgba(10,111,168,0.08),0 0 0 0 rgba(10,111,168,0);}
+  50%{box-shadow:0 25px 100px rgba(10,111,168,0.3),0 0 0 1px rgba(10,111,168,0.12),0 0 0 30px rgba(10,111,168,0.04);}
+}
+
+.orbit-ring{
+  position:absolute;top:50%;left:50%;
+  border:1px dashed rgba(10,111,168,0.18);
+  border-radius:50%;
+  transform:translate(-50%,-50%);
+  animation:ringRotate linear infinite;
+}
+.ring-1{width:65%;height:65%;animation-duration:18s;}
+.ring-2{width:88%;height:88%;animation-duration:28s;animation-direction:reverse;border-style:solid;border-color:rgba(245,200,66,0.2);}
+
+@keyframes ringRotate{from{transform:translate(-50%,-50%) rotate(0);}to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+.orbit-pill{
+  position:absolute;
+  background:white;
+  border-radius:100px;
+  padding:.4rem 1rem;
+  font-size:.72rem;font-weight:500;letter-spacing:.04em;
+  white-space:nowrap;
+  box-shadow:0 8px 30px rgba(10,111,168,0.15);
+  color:var(--ocean-deep);
+  display:flex;align-items:center;gap:.45rem;
+}
+.orbit-pill .dot{width:7px;height:7px;border-radius:50%;background:var(--sun);flex-shrink:0;}
+
+/* positions */
+.pill-top{top:4%;left:50%;transform:translateX(-50%);}
+.pill-right{top:38%;right:0;}
+.pill-bottom{bottom:6%;left:50%;transform:translateX(-50%);}
+.pill-left{top:38%;left:0;}
+
+.hero-content{
+  position:relative;z-index:2;
+  max-width:600px;
+  padding:0 clamp(1.5rem,5vw,3rem);
+  animation:heroUp 1.2s cubic-bezier(0.22,1,0.36,1) both;
+}
+@keyframes heroUp{from{opacity:0;transform:translateY(50px);}to{opacity:1;transform:translateY(0);}}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.6rem;
+  background:rgba(245,200,66,0.15);
+  border:1px solid rgba(245,200,66,0.4);
+  border-radius:100px;
+  padding:.35rem 1rem;
+  font-size:.72rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;
+  color:var(--sun-deep);
+  margin-bottom:2rem;
+}
+.hero-badge .flag{font-size:1rem;}
+
+.hero-title{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.6rem,6vw,5rem);
+  font-weight:700;line-height:1.05;
+  color:var(--ocean-deep);
+  margin-bottom:1rem;
+}
+.hero-title em{
+  font-style:italic;
+  color:transparent;
+  -webkit-text-stroke:2px var(--sun-deep);
+  display:block;
+}
+
+.hero-sub{
+  font-size:clamp(.9rem,1.8vw,1.05rem);
+  color:var(--muted);font-weight:300;
+  line-height:1.8;max-width:450px;
+  margin-bottom:2.5rem;
+}
+
+.hero-ctas{
+  display:flex;gap:1rem;flex-wrap:wrap;
+  align-items:center;
+}
+.btn-sun{
+  background:linear-gradient(135deg,var(--sun) 0%,var(--sun-deep) 100%);
+  color:var(--text);font-weight:500;
+  font-size:.85rem;letter-spacing:.03em;
+  padding:.9rem 2rem;border-radius:100px;
+  text-decoration:none;
+  box-shadow:0 6px 25px rgba(245,200,66,0.4);
+  transition:transform .2s,box-shadow .2s;
+  display:inline-block;
+}
+.btn-sun:hover{transform:translateY(-2px);box-shadow:0 10px 35px rgba(245,200,66,0.55);}
+.btn-ghost{
+  color:var(--ocean);font-size:.85rem;font-weight:400;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:.5rem;
+  transition:gap .25s,color .25s;
+}
+.btn-ghost:hover{gap:.9rem;color:var(--ocean-deep);}
+.btn-ghost::after{content:'→';}
+
+.hero-stats{
+  display:flex;gap:2.5rem;flex-wrap:wrap;
+  margin-top:3rem;
+  padding-top:2.5rem;
+  border-top:1px solid var(--light-border);
+}
+.h-stat{}
+.h-stat-num{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(1.6rem,3.5vw,2.4rem);
+  font-weight:700;color:var(--ocean-deep);line-height:1;
+}
+.h-stat-num span{color:var(--sun-deep);}
+.h-stat-label{font-size:.72rem;color:var(--muted);margin-top:.25rem;letter-spacing:.04em;}
+
+.scroll-indicator{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.6rem;
+  animation:scrollBob 2.5s ease-in-out infinite;
+  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);
+}
+.scroll-bar{width:1px;height:45px;background:linear-gradient(to bottom,var(--ocean),transparent);}
+@keyframes scrollBob{0%,100%{opacity:.5;transform:translateX(-50%) translateY(0);}50%{opacity:1;transform:translateX(-50%) translateY(8px);}}
+
+/* ── SECTION BASE ── */
+section{padding:clamp(4rem,9vw,8rem) clamp(1.2rem,5vw,6rem);}
+
+.chip{
+  display:inline-flex;align-items:center;gap:.6rem;
+  font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--ocean);font-weight:500;
+  margin-bottom:1.2rem;
+}
+.chip::before{content:'';width:24px;height:2px;background:var(--sun);border-radius:2px;}
+
+.section-h{
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4.5vw,3.5rem);
+  font-weight:700;line-height:1.1;
+  color:var(--ocean-deep);
+  margin-bottom:1.2rem;
+}
+.section-h em{font-style:italic;color:var(--teal);}
+
+/* ── ABOUT ── */
+#about{
+  background:var(--off);
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:clamp(3rem,6vw,7rem);
+  align-items:center;
+}
+.about-text p{
+  color:var(--muted);font-weight:300;
+  line-height:1.9;font-size:clamp(.85rem,1.5vw,.98rem);
+  margin-bottom:1.2rem;
+}
+
+.doc-cards{
+  display:flex;flex-direction:column;gap:1.2rem;
+  margin-top:2.5rem;
+}
+.doc-card{
+  display:flex;align-items:center;gap:1.2rem;
+  background:white;
+  border:1px solid var(--light-border);
+  border-radius:16px;
+  padding:1.2rem 1.5rem;
+  box-shadow:0 4px 20px rgba(10,111,168,0.06);
+  transition:transform .3s,box-shadow .3s;
+}
+.doc-card:hover{transform:translateY(-3px);box-shadow:0 10px 35px rgba(10,111,168,0.12);}
+.doc-avatar{
+  width:54px;height:54px;border-radius:50%;
+  background:linear-gradient(135deg,var(--ocean) 0%,var(--teal) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;
+  box-shadow:0 4px 15px rgba(10,111,168,0.25);
+}
+.doc-info h4{font-size:.95rem;color:var(--ocean-deep);font-weight:500;margin-bottom:.2rem;}
+.doc-info p{font-size:.78rem;color:var(--muted);}
+
+/* 3D about visual */
+.about-visual{position:relative;}
+.about-3d-card{
+  background:linear-gradient(160deg,var(--ocean-deep) 0%,#0a5a88 100%);
+  border-radius:24px;padding:3rem 2.5rem;
+  color:white;
+  transform:perspective(900px) rotateY(-6deg) rotateX(2deg);
+  transition:transform .5s;
+  box-shadow:30px 30px 80px rgba(10,111,168,0.3),0 0 0 1px rgba(255,255,255,0.05);
+  position:relative;overflow:hidden;
+}
+.about-3d-card:hover{transform:perspective(900px) rotateY(-3deg) rotateX(1deg);}
+.about-3d-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,0.2),transparent);
+}
+.about-3d-card::after{
+  content:'';position:absolute;
+  width:300px;height:300px;
+  background:rgba(255,255,255,0.03);
+  border-radius:50%;
+  right:-100px;top:-100px;
+}
+.card-emoji{font-size:3rem;margin-bottom:1.5rem;display:block;}
+.card-headline{
+  font-family:'Playfair Display',serif;
+  font-size:1.6rem;font-weight:500;
+  margin-bottom:.8rem;line-height:1.2;
+}
+.card-body{font-size:.85rem;opacity:.7;line-height:1.75;font-weight:300;}
+.card-tags{
+  display:flex;flex-wrap:wrap;gap:.6rem;
+  margin-top:2rem;
+}
+.tag{
+  background:rgba(255,255,255,0.1);
+  border:1px solid rgba(255,255,255,0.15);
+  border-radius:100px;
+  padding:.3rem .9rem;
+  font-size:.7rem;letter-spacing:.06em;color:rgba(255,255,255,0.8);
+}
+
+.loc-badge{
+  position:absolute;bottom:-1.2rem;right:2rem;
+  background:var(--sun);color:var(--text);
+  border-radius:100px;
+  padding:.7rem 1.4rem;
+  font-size:.78rem;font-weight:600;
+  box-shadow:0 8px 30px rgba(245,200,66,0.4);
+  display:flex;align-items:center;gap:.5rem;
+}
+
+/* ── SERVICES ── */
+#services{background:white;}
+.services-intro{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  flex-wrap:wrap;gap:2rem;margin-bottom:3.5rem;
+}
+.services-intro .section-h{margin-bottom:0;}
+
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(270px,1fr));
+  gap:1.5rem;
+}
+
+.svc-card{
+  border-radius:20px;
+  padding:2.2rem 2rem;
+  border:1px solid var(--light-border);
+  background:var(--off);
+  transition:transform .35s,box-shadow .35s,border-color .35s,background .35s;
+  cursor:none;position:relative;overflow:hidden;
+}
+.svc-card::before{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(135deg,var(--ocean) 0%,var(--teal) 100%);
+  opacity:0;transition:opacity .35s;
+  border-radius:20px;
+}
+.svc-card:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(10,111,168,0.18);border-color:transparent;}
+.svc-card:hover::before{opacity:1;}
+.svc-card:hover .svc-icon-box,
+.svc-card:hover .svc-name,
+.svc-card:hover .svc-desc,
+.svc-card:hover .svc-link{color:white;}
+.svc-card:hover .svc-icon-box{background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.2);}
+.svc-card:hover .svc-link::after{background:white;}
+
+.svc-card > *{position:relative;z-index:1;}
+
+.svc-icon-box{
+  width:54px;height:54px;
+  background:white;
+  border:1px solid var(--light-border);
+  border-radius:14px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;
+  margin-bottom:1.5rem;
+  transition:background .35s,border-color .35s;
+  box-shadow:0 4px 15px rgba(10,111,168,0.08);
+}
+.svc-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.15rem;color:var(--ocean-deep);
+  margin-bottom:.7rem;font-weight:500;
+  transition:color .35s;
+}
+.svc-desc{
+  font-size:.82rem;color:var(--muted);line-height:1.75;font-weight:300;
+  margin-bottom:1.5rem;transition:color .35s;
+}
+.svc-link{
+  font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--ocean);font-weight:500;
+  text-decoration:none;
+  display:flex;align-items:center;gap:.5rem;
+  transition:color .35s,gap .25s;
+}
+.svc-link::after{
+  content:'';width:20px;height:1.5px;background:var(--ocean);
+  border-radius:2px;transition:width .25s,background .35s;
+}
+.svc-card:hover .svc-link{gap:.8rem;}
+.svc-card:hover .svc-link::after{width:30px;}
+
+/* ── INVISALIGN SPOTLIGHT ── */
+#invisalign{
+  background:linear-gradient(135deg,var(--ocean-deep) 0%,#074f7a 100%);
+  color:white;
+  display:grid;grid-template-columns:1.1fr 1fr;
+  gap:clamp(3rem,7vw,8rem);
+  align-items:center;
+  position:relative;overflow:hidden;
+}
+#invisalign::before{
+  content:'';position:absolute;
+  width:600px;height:600px;
+  background:rgba(255,255,255,0.03);
+  border-radius:50%;
+  right:-200px;top:-200px;
+  pointer-events:none;
+}
+
+.invis-content .chip{color:var(--sun);}
+.invis-content .chip::before{background:var(--sun);}
+.invis-content .section-h{color:white;}
+.invis-content .section-h em{color:var(--sun);}
+.invis-content p{opacity:.75;line-height:1.85;font-size:.95rem;font-weight:300;margin-bottom:1.5rem;}
+
+.invis-offer{
+  background:rgba(245,200,66,0.15);
+  border:1px solid rgba(245,200,66,0.3);
+  border-radius:16px;
+  padding:1.5rem 2rem;
+  margin:2rem 0;
+  display:flex;align-items:center;gap:1.5rem;
+}
+.invis-offer-icon{font-size:2rem;flex-shrink:0;}
+.invis-offer h4{font-size:1.05rem;color:var(--sun);margin-bottom:.3rem;}
+.invis-offer p{font-size:.82rem;opacity:.7;margin:0;}
+
+.invis-visual{
+  display:flex;justify-content:center;
+  position:relative;
+}
+.teeth-card{
+  background:white;
+  border-radius:28px;
+  padding:3rem 2.5rem;
+  text-align:center;
+  transform:perspective(800px) rotateY(6deg);
+  box-shadow:0 30px 80px rgba(0,0,0,0.3);
+  position:relative;
+  transition:transform .5s;
+  max-width:300px;width:100%;
+}
+.teeth-card:hover{transform:perspective(800px) rotateY(3deg);}
+.teeth-emoji{font-size:5rem;margin-bottom:1rem;display:block;}
+.teeth-title{
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;color:var(--ocean-deep);
+  margin-bottom:.5rem;
+}
+.teeth-sub{font-size:.78rem;color:var(--muted);}
+.teeth-discount{
+  position:absolute;top:-1.2rem;right:-1.2rem;
+  background:var(--sun);color:var(--text);
+  border-radius:50%;width:80px;height:80px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-size:.6rem;font-weight:700;text-align:center;
+  box-shadow:0 8px 30px rgba(245,200,66,0.5);
+  line-height:1.2;letter-spacing:.02em;
+  animation:discountBounce 2s ease-in-out infinite;
+}
+.teeth-discount strong{font-size:1rem;}
+@keyframes discountBounce{0%,100%{transform:scale(1);}50%{transform:scale(1.07);}}
+
+/* ── LOCATIONS ── */
+#locations{background:var(--off);}
+.loc-header{text-align:center;max-width:520px;margin:0 auto 3.5rem;}
+.loc-header .chip{justify-content:center;}
+
+.loc-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(300px,1fr));
+  gap:2rem;
+}
+
+.loc-card{
+  background:white;
+  border-radius:24px;
+  border:1px solid var(--light-border);
+  overflow:hidden;
+  box-shadow:0 6px 30px rgba(10,111,168,0.07);
+  transition:transform .35s,box-shadow .35s;
+}
+.loc-card:hover{transform:translateY(-5px);box-shadow:0 15px 50px rgba(10,111,168,0.14);}
+
+.loc-map{
+  height:180px;
+  background:linear-gradient(135deg,#b8d8f0 0%,#d6eefc 100%);
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.loc-map-pin{
+  font-size:3rem;
+  filter:drop-shadow(0 8px 16px rgba(10,111,168,0.3));
+  animation:pinBounce 2.5s ease-in-out infinite;
+}
+@keyframes pinBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
+.loc-map-label{
+  position:absolute;bottom:1rem;left:50%;transform:translateX(-50%);
+  background:white;border-radius:100px;
+  padding:.35rem 1rem;
+  font-size:.72rem;font-weight:500;
+  color:var(--ocean-deep);
+  box-shadow:0 4px 15px rgba(10,111,168,0.15);
+  white-space:nowrap;
+}
+
+.loc-body{padding:2rem;}
+.loc-name{
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;color:var(--ocean-deep);
+  margin-bottom:1.5rem;
+}
+.loc-detail{
+  display:flex;gap:.8rem;align-items:flex-start;
+  margin-bottom:1rem;
+}
+.loc-detail-icon{
+  width:34px;height:34px;
+  background:rgba(10,111,168,0.08);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.95rem;flex-shrink:0;
+}
+.loc-detail-text{font-size:.83rem;color:var(--muted);line-height:1.5;}
+.loc-detail-text strong{display:block;color:var(--text);font-weight:500;margin-bottom:.1rem;font-size:.85rem;}
+
+.loc-cta{
+  margin-top:1.5rem;
+  display:flex;gap:.8rem;flex-wrap:wrap;
+}
+.btn-ocean{
+  background:var(--ocean);color:white;
+  font-size:.78rem;font-weight:500;
+  padding:.65rem 1.3rem;border-radius:100px;
+  text-decoration:none;transition:background .25s,transform .2s;
+  display:inline-block;
+}
+.btn-ocean:hover{background:var(--ocean-deep);transform:translateY(-1px);}
+.btn-ocean-ghost{
+  border:1.5px solid var(--light-border);
+  color:var(--ocean);
+  font-size:.78rem;font-weight:400;
+  padding:.65rem 1.3rem;border-radius:100px;
+  text-decoration:none;transition:border-color .25s;
+  display:inline-block;
+}
+.btn-ocean-ghost:hover{border-color:var(--ocean);}
+
+/* ── REVIEWS ── */
+#reviews{
+  background:white;
+  overflow:hidden;position:relative;
+}
+.reviews-header{text-align:center;max-width:500px;margin:0 auto 3.5rem;}
+.reviews-header .chip{justify-content:center;}
+
+.reviews-track{
+  display:flex;gap:1.5rem;
+  animation:trackScroll 28s linear infinite;
+}
+.reviews-track:hover{animation-play-state:paused;}
+@keyframes trackScroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+
+.review-card{
+  flex-shrink:0;
+  width:clamp(280px,30vw,380px);
+  background:var(--off);
+  border:1px solid var(--light-border);
+  border-radius:20px;
+  padding:2rem;
+}
+.r-stars{color:var(--sun-deep);font-size:.95rem;letter-spacing:.1em;margin-bottom:1rem;}
+.r-text{font-size:.86rem;color:var(--muted);line-height:1.8;font-weight:300;margin-bottom:1.5rem;}
+.r-author{
+  display:flex;align-items:center;gap:.9rem;
+}
+.r-avatar{
+  width:40px;height:40px;border-radius:50%;
+  background:linear-gradient(135deg,var(--ocean) 0%,var(--teal) 100%);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1rem;font-weight:500;color:white;
+  flex-shrink:0;font-family:'Playfair Display',serif;
+}
+.r-name{font-size:.85rem;font-weight:500;color:var(--ocean-deep);}
+.r-loc{font-size:.72rem;color:var(--muted);}
+
+/* ── BOOK CTA ── */
+#bookcta{
+  background:linear-gradient(160deg,#f0fbff 0%,#e0f5ff 60%,#f5fbff 100%);
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+#bookcta::before{
+  content:'☀';
+  position:absolute;top:-3rem;left:50%;transform:translateX(-50%);
+  font-size:15rem;opacity:.04;line-height:1;
+  pointer-events:none;
+}
+
+.cta-inner{position:relative;z-index:1;}
+.cta-inner .section-h{font-size:clamp(2rem,5vw,4rem);}
+.cta-inner p{color:var(--muted);max-width:440px;margin:.8rem auto 0;font-size:.95rem;line-height:1.8;font-weight:300;}
+
+.cta-contacts{
+  display:flex;justify-content:center;gap:3rem;flex-wrap:wrap;
+  margin:3.5rem 0;
+  padding:2.5rem 0;
+  border-top:1px solid var(--light-border);
+  border-bottom:1px solid var(--light-border);
+}
+.cta-contact{}
+.cta-contact-icon{font-size:1.5rem;margin-bottom:.6rem;}
+.cta-contact-label{font-size:.65rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:.3rem;}
+.cta-contact-val{
+  font-family:'Playfair Display',serif;
+  font-size:1rem;color:var(--ocean-deep);
+}
+
+.cta-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+
+/* ── FOOTER ── */
+footer{
+  background:var(--ocean-deep);color:white;
+  padding:4rem clamp(1.2rem,5vw,6rem) 2rem;
+}
+.footer-top{
+  display:grid;grid-template-columns:1.4fr repeat(3,1fr);
+  gap:3.5rem;margin-bottom:3.5rem;
+}
+.footer-brand .logo-text{color:white;}
+.footer-brand .logo-text span{color:rgba(255,255,255,0.6);}
+.footer-brand p{font-size:.82rem;opacity:.6;line-height:1.8;max-width:240px;margin-top:1.2rem;font-weight:300;}
+
+.footer-col h5{
+  font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--sun);margin-bottom:1.5rem;font-weight:400;
+}
+.footer-col ul{list-style:none;}
+.footer-col ul li{margin-bottom:.75rem;}
+.footer-col ul li a{font-size:.82rem;opacity:.6;text-decoration:none;color:white;font-weight:300;transition:opacity .25s;}
+.footer-col ul li a:hover{opacity:1;}
+
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+  padding-top:2rem;
+  border-top:1px solid rgba(255,255,255,0.1);
+  font-size:.72rem;opacity:.5;
+}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(0.22,1,0.36,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-delay-1{transition-delay:.15s;}
+.reveal-delay-2{transition-delay:.3s;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .hero-graphic{display:none;}
+  #about{grid-template-columns:1fr;}
+  .about-visual{display:none;}
+  #invisalign{grid-template-columns:1fr;}
+  .invis-visual{margin-top:2rem;}
+  .footer-top{grid-template-columns:1fr 1fr;gap:2rem;}
+  .nav-links,.nav-book{display:none;}
+  .hamburger{display:flex;}
+}
+
+@media(max-width:600px){
+  nav{padding:1rem 1.2rem;}
+  section{padding:3.5rem 1.2rem;}
+  #about,#invisalign{padding:3.5rem 1.2rem;}
+  .hero-stats{gap:1.5rem;}
+  .h-stat-num{font-size:1.5rem;}
+  .cta-contacts{gap:1.5rem;}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+  .loc-grid{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:1fr;}
+  .reviews-track .review-card{width:280px;}
+  .about-3d-card{transform:none;}
+  .teeth-card{transform:none;}
+}
+
+@media(max-width:380px){
+  .hero-title{font-size:2.3rem;}
+  .hero-ctas{flex-direction:column;align-items:flex-start;}
+  .cta-btns{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor">
+  <div class="c-dot" id="cdot"></div>
+  <div class="c-ring" id="cring"></div>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#about" onclick="closeNav()">About Us</a>
+  <a href="#services" onclick="closeNav()">Services</a>
+  <a href="#invisalign" onclick="closeNav()">Invisalign</a>
+  <a href="#locations" onclick="closeNav()">Locations</a>
+  <a href="#reviews" onclick="closeNav()">Reviews</a>
+  <a href="#bookcta" class="nav-book" onclick="closeNav()">Book Appointment</a>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a class="nav-logo" href="#">
+    <div class="logo-sun">☀️</div>
+    <div class="logo-text">Sun Smiles<span>Dental Clinic · Puerto Rico</span></div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#invisalign">Invisalign</a></li>
+    <li><a href="#locations">Locations</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+  </ul>
+  <a class="nav-book" href="#bookcta">Book Now</a>
+  <button class="hamburger" id="hamburger" onclick="toggleNav()" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="wave-blob wb1"></div>
+  <div class="wave-blob wb2"></div>
+  <div class="wave-blob wb3"></div>
+
+  <!-- 3D orbit graphic -->
+  <div class="hero-graphic">
+    <div class="orbit-system">
+      <div class="orbit-ring ring-2"></div>
+      <div class="orbit-ring ring-1"></div>
+      <div class="orbit-center">🦷</div>
+      <div class="orbit-pill pill-top"><div class="dot"></div>Invisalign Expert</div>
+      <div class="orbit-pill pill-right"><div class="dot"></div>Cosmetic Dentist</div>
+      <div class="orbit-pill pill-bottom"><div class="dot"></div>Platinum Provider</div>
+      <div class="orbit-pill pill-left"><div class="dot"></div>Since 1998</div>
+    </div>
+  </div>
+
+  <div class="hero-content">
+    <div class="hero-badge"><span class="flag">🇵🇷</span> Vega Baja &amp; Lares, Puerto Rico</div>
+    <h1 class="hero-title">
+      Building<br>Better Lives<br>
+      <em>One Smile at a Time</em>
+    </h1>
+    <p class="hero-sub">Premier cosmetic and general dentistry led by Dr. Carlos Beltran &amp; Dr. Maria Umpierre. Invisalign Platinum Providers serving Puerto Rico since 1998.</p>
+    <div class="hero-ctas">
+      <a class="btn-sun" href="#bookcta">Book Free Consultation</a>
+      <a class="btn-ghost" href="#services">View Services</a>
+    </div>
+    <div class="hero-stats">
+      <div class="h-stat">
+        <div class="h-stat-num">25<span>+</span></div>
+        <div class="h-stat-label">Years of Excellence</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num">2</div>
+        <div class="h-stat-label">Clinic Locations</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-num">$1<span>k</span></div>
+        <div class="h-stat-label">Invisalign Discount</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="scroll-indicator">
+    <div class="scroll-bar"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-text reveal">
+    <div class="chip">Our Story</div>
+    <h2 class="section-h">Expert Dentistry,<br><em>Warm Island Heart</em></h2>
+    <p>Sun Smiles Dental Clinic was founded with one simple mission — to give every Puerto Rican a smile they're proud of. With clinics in Vega Baja and Lares, we bring medical excellence to the heart of our island communities.</p>
+    <p>Our team goes beyond procedures. We listen, educate, and partner with you on your journey to lifelong oral health and a radiant smile.</p>
+    <div class="doc-cards">
+      <div class="doc-card">
+        <div class="doc-avatar">👨‍⚕️</div>
+        <div class="doc-info">
+          <h4>Dr. Carlos E. Beltran Lopez, DMD, JD</h4>
+          <p>UPR School of Dental Medicine · Invisalign Platinum Provider · AACA Puerto Rico Chair</p>
+        </div>
+      </div>
+      <div class="doc-card">
+        <div class="doc-avatar">👩‍⚕️</div>
+        <div class="doc-info">
+          <h4>Dr. Maria M. Umpierre, DMD</h4>
+          <p>Co-founder · General &amp; Cosmetic Dentistry · Invisalign Platinum Provider</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="about-visual reveal reveal-delay-1">
+    <div class="about-3d-card">
+      <span class="card-emoji">🏆</span>
+      <div class="card-headline">Invisalign Platinum Providers — 3 Years Running</div>
+      <p class="card-body">Dr. Beltran is one of Puerto Rico's most experienced Invisalign practitioners, having mentored dozens of dentists island-wide and orchestrated record-breaking Invisalign Day events with 80+ cases in a single day.</p>
+      <div class="card-tags">
+        <span class="tag">Orthodontics</span>
+        <span class="tag">Invisalign</span>
+        <span class="tag">Cosmetic</span>
+        <span class="tag">Endodontics</span>
+        <span class="tag">General Dentistry</span>
+      </div>
+    </div>
+    <div class="loc-badge">📍 2 Locations in PR</div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-intro">
+    <div>
+      <div class="chip">What We Offer</div>
+      <h2 class="section-h">Our <em>Services</em></h2>
+    </div>
+    <a class="btn-ocean" href="#bookcta">Book a Visit</a>
+  </div>
+  <div class="services-grid reveal">
+    <div class="svc-card">
+      <div class="svc-icon-box">😁</div>
+      <div class="svc-name">Cosmetic Dentistry</div>
+      <p class="svc-desc">Teeth whitening, veneers, bonding, and complete smile makeovers crafted to transform your confidence.</p>
+      <a class="svc-link" href="#bookcta">Learn More</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon-box">🦷</div>
+      <div class="svc-name">Orthodontics</div>
+      <p class="svc-desc">Traditional braces and cutting-edge Invisalign clear aligner treatments for beautifully aligned teeth.</p>
+      <a class="svc-link" href="#bookcta">Learn More</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon-box">🔬</div>
+      <div class="svc-name">Endodontics</div>
+      <p class="svc-desc">Root canal therapy and pulp treatments performed with precision to save and preserve your natural teeth.</p>
+      <a class="svc-link" href="#bookcta">Learn More</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon-box">🧹</div>
+      <div class="svc-name">Cleanings & Prevention</div>
+      <p class="svc-desc">Comprehensive exams, professional cleanings, X-rays, and personalised preventive care for the whole family.</p>
+      <a class="svc-link" href="#bookcta">Learn More</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon-box">🪄</div>
+      <div class="svc-name">Teeth Whitening</div>
+      <p class="svc-desc">Professional in-office and take-home whitening systems for a brilliantly bright, radiant smile.</p>
+      <a class="svc-link" href="#bookcta">Learn More</a>
+    </div>
+    <div class="svc-card">
+      <div class="svc-icon-box">👨‍👩‍👧</div>
+      <div class="svc-name">Family Dentistry</div>
+      <p class="svc-desc">Gentle, comprehensive dental care for every age — from children's first visits to senior dental health.</p>
+      <a class="svc-link" href="#bookcta">Learn More</a>
+    </div>
+  </div>
+</section>
+
+<!-- INVISALIGN SPOTLIGHT -->
+<section id="invisalign">
+  <div class="invis-content reveal">
+    <div class="chip">Special Offer</div>
+    <h2 class="section-h">Transform Your Smile<br>with <em>Invisalign®</em></h2>
+    <p>As Invisalign Platinum Providers for three consecutive years, Dr. Beltran and Dr. Umpierre are among Puerto Rico's most experienced clear aligner specialists. Thousands of patients have achieved their dream smiles — invisibly.</p>
+    <div class="invis-offer">
+      <div class="invis-offer-icon">💰</div>
+      <div>
+        <h4>Save Up to $1,300 on Invisalign</h4>
+        <p>$1,000 off regular treatment price + up to $300 additional discount. Valid at both Lares &amp; Vega Baja locations.</p>
+      </div>
+    </div>
+    <a class="btn-sun" href="#bookcta">Claim My Discount</a>
+  </div>
+  <div class="invis-visual reveal reveal-delay-1">
+    <div class="teeth-card">
+      <span class="teeth-emoji">✨</span>
+      <div class="teeth-title">Invisible Aligners</div>
+      <div class="teeth-sub">Comfortable · Removable · Effective</div>
+      <div class="teeth-discount"><strong>$1,300</strong>Off Today</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section id="locations">
+  <div class="loc-header reveal">
+    <div class="chip">Find Us</div>
+    <h2 class="section-h">Two <em>Locations</em><br>Serving Puerto Rico</h2>
+  </div>
+  <div class="loc-grid">
+    <div class="loc-card reveal">
+      <div class="loc-map">
+        <div class="loc-map-pin">📍</div>
+        <div class="loc-map-label">Vega Baja, PR</div>
+      </div>
+      <div class="loc-body">
+        <div class="loc-name">Sun Smiles — Vega Baja</div>
+        <div class="loc-detail">
+          <div class="loc-detail-icon">🏬</div>
+          <div class="loc-detail-text"><strong>Address</strong>Las Vegas Shopping Mall, Carr #2 Km 39.1, Vega Baja, Puerto Rico 00693</div>
+        </div>
+        <div class="loc-detail">
+          <div class="loc-detail-icon">📞</div>
+          <div class="loc-detail-text"><strong>Phone</strong>(787) 855-5342</div>
+        </div>
+        <div class="loc-detail">
+          <div class="loc-detail-icon">✉️</div>
+          <div class="loc-detail-text"><strong>Email</strong>Sunsmilesdentalclinicpr@gmail.com</div>
+        </div>
+        <div class="loc-cta">
+          <a class="btn-ocean" href="tel:+17878555342">Call Now</a>
+          <a class="btn-ocean-ghost" href="https://wa.me/17878555342" target="_blank">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+    <div class="loc-card reveal reveal-delay-1">
+      <div class="loc-map" style="background:linear-gradient(135deg,#c8e8d4 0%,#d8f0e0 100%);">
+        <div class="loc-map-pin">📍</div>
+        <div class="loc-map-label">Lares, PR</div>
+      </div>
+      <div class="loc-body">
+        <div class="loc-name">Sun Smiles — Lares</div>
+        <div class="loc-detail">
+          <div class="loc-detail-icon">🏬</div>
+          <div class="loc-detail-text"><strong>Address</strong>Carretera #129, Km 21.8, Lares, Puerto Rico 00669</div>
+        </div>
+        <div class="loc-detail">
+          <div class="loc-detail-icon">📞</div>
+          <div class="loc-detail-text"><strong>Phone</strong>(787) 897-3908</div>
+        </div>
+        <div class="loc-detail">
+          <div class="loc-detail-icon">✉️</div>
+          <div class="loc-detail-text"><strong>Email</strong>Sunsmilesdentalclinicpr@gmail.com</div>
+        </div>
+        <div class="loc-cta">
+          <a class="btn-ocean" href="tel:+17878973908">Call Now</a>
+          <a class="btn-ocean-ghost" href="https://wa.me/17878973908" target="_blank">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="reviews-header reveal">
+    <div class="chip">Happy Patients</div>
+    <h2 class="section-h">What Our <em>Community</em> Says</h2>
+  </div>
+  <div style="position:relative;overflow:hidden;">
+    <div style="position:absolute;left:0;top:0;bottom:0;width:80px;background:linear-gradient(to right,white,transparent);z-index:2;pointer-events:none;"></div>
+    <div style="position:absolute;right:0;top:0;bottom:0;width:80px;background:linear-gradient(to left,white,transparent);z-index:2;pointer-events:none;"></div>
+    <div class="reviews-track">
+      <div class="review-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">Dr. Beltran is incredible. He explained every step of my Invisalign journey and the results are beyond anything I imagined. My smile has completely changed my confidence.</p>
+        <div class="r-author"><div class="r-avatar">M</div><div><div class="r-name">Maria Rodriguez</div><div class="r-loc">Vega Baja, PR</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">The whole team made me feel so comfortable. I was terrified of the dentist before, but Sun Smiles changed everything. Gentle, caring, professional — absolutely the best.</p>
+        <div class="r-author"><div class="r-avatar">C</div><div><div class="r-name">Carlos Mendez</div><div class="r-loc">Lares, PR</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">My entire family goes to Sun Smiles. From my kids' cleanings to my Invisalign treatment, every single visit has been exceptional. They genuinely care about you.</p>
+        <div class="r-author"><div class="r-avatar">A</div><div><div class="r-name">Ana Colon</div><div class="r-loc">Arecibo, PR</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">Took advantage of the Invisalign discount and I'm so glad I did. Dr. Umpierre is wonderful and my teeth are straighter than they've ever been. Worth every penny.</p>
+        <div class="r-author"><div class="r-avatar">J</div><div><div class="r-name">Juan Ortiz</div><div class="r-loc">Bayamon, PR</div></div></div>
+      </div>
+      <!-- duplicates for infinite loop -->
+      <div class="review-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">Dr. Beltran is incredible. He explained every step of my Invisalign journey and the results are beyond anything I imagined. My smile has completely changed my confidence.</p>
+        <div class="r-author"><div class="r-avatar">M</div><div><div class="r-name">Maria Rodriguez</div><div class="r-loc">Vega Baja, PR</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">The whole team made me feel so comfortable. I was terrified of the dentist before, but Sun Smiles changed everything. Gentle, caring, professional — absolutely the best.</p>
+        <div class="r-author"><div class="r-avatar">C</div><div><div class="r-name">Carlos Mendez</div><div class="r-loc">Lares, PR</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">My entire family goes to Sun Smiles. From my kids' cleanings to my Invisalign treatment, every single visit has been exceptional. They genuinely care about you.</p>
+        <div class="r-author"><div class="r-avatar">A</div><div><div class="r-name">Ana Colon</div><div class="r-loc">Arecibo, PR</div></div></div>
+      </div>
+      <div class="review-card">
+        <div class="r-stars">★★★★★</div>
+        <p class="r-text">Took advantage of the Invisalign discount and I'm so glad I did. Dr. Umpierre is wonderful and my teeth are straighter than they've ever been. Worth every penny.</p>
+        <div class="r-author"><div class="r-avatar">J</div><div><div class="r-name">Juan Ortiz</div><div class="r-loc">Bayamon, PR</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK CTA -->
+<section id="bookcta">
+  <div class="cta-inner reveal">
+    <div class="chip" style="justify-content:center;">Start Today</div>
+    <h2 class="section-h">Ready for Your<br><em>Dream Smile?</em></h2>
+    <p>Book your free consultation at either of our two Puerto Rico locations. Same-day appointments often available.</p>
+    <div class="cta-contacts">
+      <div class="cta-contact">
+        <div class="cta-contact-icon">📍</div>
+        <div class="cta-contact-label">Vega Baja</div>
+        <div class="cta-contact-val">(787) 855-5342</div>
+      </div>
+      <div class="cta-contact">
+        <div class="cta-contact-icon">📍</div>
+        <div class="cta-contact-label">Lares</div>
+        <div class="cta-contact-val">(787) 897-3908</div>
+      </div>
+      <div class="cta-contact">
+        <div class="cta-contact-icon">✉️</div>
+        <div class="cta-contact-label">Email</div>
+        <div class="cta-contact-val" style="font-size:.85rem;">Sunsmilesdentalclinicpr@gmail.com</div>
+      </div>
+    </div>
+    <div class="cta-btns">
+      <a class="btn-sun" href="tel:+17878555342">📞 Call Vega Baja</a>
+      <a class="btn-ocean" href="tel:+17878973908">📞 Call Lares</a>
+      <a class="btn-ocean-ghost" href="https://sunsmilesdentalclinic.com/" target="_blank">🌐 Our Website</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <div class="nav-logo" style="cursor:default;">
+        <div class="logo-sun">☀️</div>
+        <div class="logo-text">Sun Smiles<span>Dental Clinic · Puerto Rico</span></div>
+      </div>
+      <p>Building better lives through exceptional dental care. Two locations proudly serving Puerto Rico since 1998.</p>
+    </div>
+    <div class="footer-col">
+      <h5>Services</h5>
+      <ul>
+        <li><a href="#services">Invisalign</a></li>
+        <li><a href="#services">Cosmetic Dentistry</a></li>
+        <li><a href="#services">Orthodontics</a></li>
+        <li><a href="#services">Endodontics</a></li>
+        <li><a href="#services">Family Dentistry</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Locations</h5>
+      <ul>
+        <li><a href="#locations">Vega Baja Clinic</a></li>
+        <li><a href="#locations">Lares Clinic</a></li>
+        <li><a href="#bookcta">Book Appointment</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Connect</h5>
+      <ul>
+        <li><a href="https://www.facebook.com/SunSmilesDentalClinic/" target="_blank">Facebook</a></li>
+        <li><a href="https://www.instagram.com/sunsmilesdentalclinic/" target="_blank">Instagram</a></li>
+        <li><a href="https://sunsmilesdentalclinic.com/" target="_blank">Our Website</a></li>
+        <li><a href="#bookcta">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Sun Smiles Dental Clinic. All rights reserved.</span>
+    <span>🇵🇷 Proudly serving Puerto Rico</span>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cursor=document.getElementById('cursor');
+const cdot=document.getElementById('cdot');
+const cring=document.getElementById('cring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;});
+function animC(){
+  cdot.style.left=mx+'px';cdot.style.top=my+'px';
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  cring.style.left=rx+'px';cring.style.top=ry+'px';
+  requestAnimationFrame(animC);
+}
+animC();
+document.querySelectorAll('a,button,.svc-card,.loc-card,.doc-card').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cursor.classList.add('hovered'));
+  el.addEventListener('mouseleave',()=>cursor.classList.remove('hovered'));
+});
+
+// NAV SCROLL
+const navEl=document.getElementById('nav');
+window.addEventListener('scroll',()=>navEl.classList.toggle('scrolled',window.scrollY>60));
+
+// MOBILE NAV
+let navOpen=false;
+function toggleNav(){
+  navOpen=!navOpen;
+  document.getElementById('mobileNav').classList.toggle('open',navOpen);
+  document.body.style.overflow=navOpen?'hidden':'';
+}
+function closeNav(){
+  navOpen=false;
+  document.getElementById('mobileNav').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+// REVEAL
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target);}});
+},{threshold:0.1});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// HIDE CURSOR ON TOUCH
+window.addEventListener('touchstart',()=>{cursor.style.display='none';},{once:true});
+
+// 3D tilt cards
+if(window.matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.about-3d-card,.teeth-card').forEach(el=>{
+    el.addEventListener('mousemove',e=>{
+      const r=el.getBoundingClientRect();
+      const x=(e.clientX-r.left)/r.width-.5;
+      const y=(e.clientY-r.top)/r.height-.5;
+      el.style.transform=`perspective(900px) rotateY(${x*14}deg) rotateX(${-y*9}deg)`;
+    });
+    el.addEventListener('mouseleave',()=>el.style.transform='');
+  });
+}
+</script>
+</body>
+</html>
